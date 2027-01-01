@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Germaine · UI/UX Designer</title>
+<meta name="description" content="Portfolio of Germaine, UI/UX designer with 4+ years of experience in public sector digital services.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #121417;
+    --fg: #fdfdfd;
+    --muted: #9aa0a6;
+    --rule: #2a2f36;
+    --accent: #8fd3c9;
+    --hover: #a78bfa;
+    --gradient: linear-gradient(90deg, #8b5cf6, #3b82f6);
+    --serif: "Newsreader", Georgia, "Times New Roman", serif;
+    --sans: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    color-scheme: dark;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 400 1rem/1.6 var(--sans); }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
+  [hidden] { display: none !important; }
+
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 clamp(1.25rem, 4vw, 3rem); }
+  .skip { position: absolute; left: -999px; top: 0; background: var(--fg); color: var(--bg); padding: 0.5rem 1rem; }
+  .skip:focus { left: 1rem; top: 1rem; }
+
+  /* Scroll progress bar: a thin gradient line that fills as you read */
+  .progress {
+    position: fixed; top: 0; left: 0; width: 100%; height: 3px; z-index: 60;
+    background: var(--gradient);
+    transform-origin: left; transform: scaleX(0);
+  }
+
+  /* Cursor trail: decorative, desktop only */
+  #trail { position: fixed; inset: 0; pointer-events: none; z-index: 50; }
+
+  /* Loading screen: visible until the page has loaded */
+  #loader {
+    position: fixed; inset: 0; z-index: 100; background: var(--bg);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem;
+    transition: opacity 0.3s ease, visibility 0.3s;
+  }
+  #loader.done { opacity: 0; visibility: hidden; }
+  .spinner {
+    width: 44px; height: 44px; border-radius: 50%;
+    border: 3px solid var(--rule); border-top-color: var(--hover);
+    animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  #loader p { margin: 0; color: var(--muted); }
+
+  /* Header */
+  header.top { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; flex-wrap: wrap; padding: 1.5rem 0; }
+  .brand { display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+  .name { font: 500 1.2rem var(--serif); text-decoration: none; }
+  .title { color: var(--muted); font-size: 0.95rem; }
+  nav { display: flex; gap: 1.5rem; }
+  nav a {
+    text-decoration: none; color: var(--muted);
+    background: linear-gradient(currentColor, currentColor) no-repeat left bottom / 0% 1px;
+    transition: background-size 0.35s ease, color 0.2s ease;
+  }
+  nav a:hover { color: var(--fg); background-size: 100% 1px; }
+
+  /* Hero */
+  .hero { position: relative; min-height: 80vh; display: flex; flex-direction: column; justify-content: center; padding: 4rem 0; }
+  .scroll-cue {
+    position: absolute; left: 50%; bottom: 38px; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    color: var(--muted); text-decoration: none; font-size: 0.875rem;
+    transition: opacity 0.4s ease;
+  }
+  .scroll-cue:hover { color: var(--fg); }
+  .scroll-cue.is-hidden { opacity: 0; pointer-events: none; }
+  .mouse {
+    position: relative; width: 22px; height: 34px;
+    border: 1.5px solid currentColor; border-radius: 12px;
+  }
+  .wheel {
+    position: absolute; left: 50%; top: 6px; width: 3px; height: 6px; margin-left: -1.5px;
+    border-radius: 2px; background: var(--accent);
+    animation: wheel 1.6s ease-in-out infinite;
+  }
+  @keyframes wheel {
+    0% { opacity: 0; transform: translateY(0); }
+    30% { opacity: 1; }
+    100% { opacity: 0; transform: translateY(12px); }
+  }
+  h1 { font: 500 clamp(2.75rem, 8vw, 7.5rem)/0.98 var(--serif); letter-spacing: -0.025em; margin: 0 0 2rem; max-width: 14ch; }
+  .lede { color: var(--muted); font-size: 1.15rem; max-width: 56ch; margin: 0; }
+
+  section.block { padding: 6rem 0 0; }
+  h2.label { font: 500 1.75rem var(--serif); margin: 0 0 2rem; }
+
+  /* Work list */
+  .work-list { list-style: none; margin: 0 -1rem; padding: 0; border-bottom: 1px solid var(--rule); }
+  .work-list li { border-top: 1px solid var(--rule); }
+  .work-list a { position: relative; isolation: isolate; display: flex; justify-content: flex-start; align-items: center; gap: 16px; flex-wrap: wrap; padding: 1.75rem 1rem; text-decoration: none; }
+  .w-title { font: 500 clamp(1.2rem, 2.2vw, 1.6rem)/1.15 var(--serif); transition: transform 0.35s ease, color 0.35s ease; }
+  .w-text { display: flex; flex-direction: column; gap: 0.35rem; }
+
+  /* Effects: a soft tint sweeps across each work row on hover */
+  .work-list a::before {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background: rgba(167, 139, 250, 0.1);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.45s ease;
+  }
+  .work-list a:hover::before, .work-list a:focus-visible::before { transform: scaleX(1); }
+
+  /* Effects: sections rise gently into view as you scroll (only when JS is on) */
+  .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .js .reveal.is-visible { opacity: 1; transform: none; }
+  .w-meta { color: var(--muted); font-size: 0.95rem; transition: transform 0.35s ease; }
+  .w-arrow { color: var(--muted); flex-shrink: 0; margin-left: auto; transition: transform 0.35s ease, color 0.35s ease; }
+  .work-list a:hover .w-arrow, .work-list a:focus-visible .w-arrow { transform: translateX(4px); color: var(--hover); }
+  .work-list a:hover .w-title, .work-list a:focus-visible .w-title { transform: translateX(0.75rem); color: var(--hover); }
+  .work-list a:hover .w-meta, .work-list a:focus-visible .w-meta { transform: translateX(0.75rem); }
+
+  /* Large CTA footer */
+  .cta { padding-top: 3rem; padding-bottom: 5rem; border-top: 1px solid var(--rule); margin-top: 6rem; }
+  .cta-text { font-size: 1.25rem; font-weight: 400; margin: 0; }
+  .cta-row { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; margin-top: 2rem; }
+  .cta-row a {
+    position: relative; isolation: isolate; overflow: hidden;
+    border: 1px solid var(--rule); padding: 0.45rem 0.9rem;
+    text-decoration: none; font-size: 0.9rem; color: var(--muted);
+  }
+  .cta-row a::before {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background: var(--gradient);
+    transform: scaleX(0); transform-origin: left; transition: transform 0.4s ease;
+  }
+  .cta-row a:hover::before, .cta-row a:focus-visible::before { transform: scaleX(1); }
+  .cta-row a:hover, .cta-row a:focus-visible { color: var(--fg); border-color: transparent; }
+
+  /* Case study page */
+  .case { padding-top: 2rem; padding-bottom: 6rem; max-width: 860px; }
+  .back {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 2.75rem; height: 2.75rem; border: 1px solid var(--rule);
+    color: var(--muted); text-decoration: none;
+  }
+  .back:hover { color: var(--fg); border-color: var(--muted); }
+  .case h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); margin: 3rem 0 1rem; max-width: 20ch; }
+  .case .meta { color: var(--muted); margin: 0 0 3rem; }
+  .case-logo { display: block; height: 96px; width: auto; margin: 3rem 0 0; }
+  .case section { border-top: 1px solid var(--rule); padding: 2rem 0; }
+  .case h2 { font: 500 1.4rem var(--serif); margin: 0 0 0.75rem; }
+  .case p { margin: 0; max-width: 62ch; color: var(--muted); }
+  .shot { margin: 1.5rem 0 0; color: var(--muted); }
+  .shot:not(:has(img)) { border: 1px dashed var(--rule); padding: 3rem 1rem; text-align: center; }
+  .shot img { display: block; max-width: 100%; height: auto; }
+  .case .outcome { color: #c4b5fd; font-weight: 500; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero h1 { animation: rise 0.8s ease-out both 0.2s; }
+    @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition-duration: 0.01ms !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<div id="loader" role="status">
+  <span class="spinner" aria-hidden="true"></span>
+  <p>Loading portfolio…</p>
+</div>
+<noscript><style>#loader { display: none; }</style></noscript>
+<canvas id="trail" aria-hidden="true"></canvas>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<a class="skip" href="#work">Skip to work</a>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><a class="name" href="#top">Germaine</a><span class="title">UI/UX Designer</span></div>
+    <nav aria-label="Primary">
+      <a href="#work">Work</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+</div>
+
+<main>
+  <div id="home">
+    <div class="wrap">
+      <section class="hero" id="top">
+        <h1>Hi, I'm Germaine.</h1>
+        <p class="lede">I’m a UI/UX designer with four years of experience in public sector services. I focus on making complex, high-stakes systems clear and efficient to use.</p>
+        <a class="scroll-cue" id="scroll-cue" href="#work" aria-label="Scroll to selected work">
+          <span class="mouse"><span class="wheel"></span></span>
+          <span class="scroll-label">Scroll</span>
+        </a>
+      </section>
+
+      <section class="block" id="work" aria-labelledby="work-h">
+        <h2 class="label" id="work-h">Selected work</h2>
+        <ul class="work-list" id="work-list"></ul>
+      </section>
+
+    </div>
+
+    <section class="cta wrap" id="contact" aria-labelledby="contact-h">
+      <h2 class="cta-text" id="contact-h">Have a role or project in mind? Say hi.</h2>
+      <div class="cta-row">
+        <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=germainenghl@gmail.com">Let’s connect</a>
+      </div>
+    </section>
+  </div>
+
+  <article id="project" class="wrap case" hidden></article>
+</main>
+
+<script>
+  /* Content: edit projects here. Each entry becomes a work row and a case study page. */
+  const projects = {
+    "one": {
+      title: "Stream",
+      logo: "streamhub-logo.png",
+      logoAlt: "StreamHub logo",
+      meta: "Lead UX designer, 2022 to present",
+      problem: "Stream is the company’s flagship product, built to serve all its project managers. Project managers' workflow was everywhere. Planning, budgets, contracts and task tracking sat in separate systems across secured networks, so PMs spent more time chasing and consolidating data than managing projects.",
+      actions: "We ran iterative design sessions with 380 project managers, starting with PMs, then with 10 procurement specialists, 5 system admins, and 10 planners and auditors. The redesign brought the workflow into one intuitive interface connected to existing systems, split into two integrated components: a central hub for project data and a board for day-to-day task collaboration. We also tailored tasks to each project's compliance requirements, aggregated budget and schedule data across levels, and added an edit history so changes and handovers stay traceable.",
+      outcome: "STREAM gives PMs a single source of truth, reduces the touchpoints needed to pull data together, and keeps decisions traceable for audits. Due to confidentiality, I can’t share the full details of this project. <a href=\"https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=germainenghl@gmail.com\" target=\"_blank\" rel=\"noopener\">Please contact me</a> to find out more."
+    },
+    "two": {
+      title: "PRIZM design system",
+      meta: "Sole designer in local design system team | 2023–2024",
+      problem: "Each project had specific requirements and was built from scratch, with limited shared components and patterns to guide it. As the number of projects grew, the lack of a unified library led to inconsistencies across modules, and the design language had no dedicated team to maintain it.",
+      actions: "I work as the sole designer in a local design team within PRIZM, the design system that brings together distributed systems under one brand. Local systems build on shared core components and design tokens, and carry their own branding. My work covers building and curating the components my projects need, defining design patterns, setting up the operations that help projects adopt the components, reviewing project requests, and aligning every project to the same branding.",
+      outcome: "The local system gives projects a shared set of components and patterns, and keeps them on the same branding. At programme level, PRIZM was reported to improve consistency and quality and to save time and resources. <a href=\"https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=germainenghl@gmail.com\" target=\"_blank\" rel=\"noopener\">Please contact me</a> for more details. In the meantime, read more about the programme in <a href=\"https://medium.com/design-bootcamp/re-engineering-design-systems-for-defence-1ed0360a1fd\" target=\"_blank\" rel=\"noopener\">Re-engineering Design Systems (for defence)</a> by Keh Linette, the former design system lead (Bootcamp, 2023)."
+    },
+    "three": {
+      title: "DLS",
+      meta: "Branding, 2024",
+      problem: "Digital Learning Space (DLS) is an app for internal staff to build skills and competencies, including preparing for company exams. Built around growth, connection and shared knowledge, it needed a visual identity that expressed those qualities. Workshop findings described the product as simple at any point, connected, empowering and engaging.",
+      actions: "My design lead facilitated the workshops, which included affinity mapping and Crazy 8s sketching. I took the findings and developed the visual themes of connectivity and growth into two logo directions. Option 1, a tree made of connected nodes, represents growth and collaboration, and it was chosen and applied on the app. I developed a green colour palette linked to growth and balance, chose a rounded geometric typeface to keep the brand friendly, and governed the design work done by vendors to keep it consistent with the brand.",
+      outcome: "Stakeholders chose Option 1, which was applied to the app, so the brand reflects the ideas of connection, growth and learning from the workshops."
+    }
+  };
+
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* Loading screen: hide on load, or after 4 seconds at most */
+  const loader = document.getElementById("loader");
+  const hideLoader = () => loader.classList.add("done");
+  addEventListener("load", hideLoader);
+  setTimeout(hideLoader, 4000);
+
+  /* Cursor trail: draws only while there are dots to fade */
+  (function trail() {
+    const canvas = document.getElementById("trail");
+    if (reduce || !matchMedia("(pointer: fine)").matches) { canvas.remove(); return; }
+    const ctx = canvas.getContext("2d");
+    let pts = [], running = false;
+    const size = () => { canvas.width = innerWidth; canvas.height = innerHeight; };
+    size();
+    addEventListener("resize", size);
+
+    function draw(now) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      pts = pts.filter(p => now - p.t < 700);
+      for (const p of pts) {
+        const a = Math.max(0, Math.min(1, 1 - (now - p.t) / 700));
+        ctx.fillStyle = `rgba(139, 92, 246, ${a * 0.75})`;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 1 + 4 * a, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      running = pts.length > 0;
+      if (running) requestAnimationFrame(draw);
+    }
+
+    addEventListener("pointermove", e => {
+      pts.push({ x: e.clientX, y: e.clientY, t: performance.now() });
+      if (pts.length > 24) pts.shift();
+      if (!running) { running = true; requestAnimationFrame(draw); }
+    });
+  })();
+
+  /* Scroll: fill the progress bar and hide the scroll cue */
+  const progressBar = document.getElementById("progress");
+  const cue = document.getElementById("scroll-cue");
+  addEventListener("scroll", () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    progressBar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+    cue.classList.toggle("is-hidden", scrollY > 80);
+  }, { passive: true });
+
+  /* Effects: reveal sections as they scroll into view */
+  document.documentElement.classList.add("js");
+  const revealEls = document.querySelectorAll("section.block, .cta");
+  revealEls.forEach(el => el.classList.add("reveal"));
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    revealEls.forEach(el => io.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add("is-visible"));
+  }
+
+  /* Work list, generated from the projects above */
+  document.getElementById("work-list").innerHTML = Object.entries(projects).map(([id, p]) =>
+    `<li><a href="#/project/${id}"><span class="w-text"><span class="w-title">${p.title}</span><span class="w-meta">${p.meta.split(", ").slice(0, 2).join(", ")}</span></span><svg class="w-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a></li>`
+  ).join("");
+
+  /* Routing: #/project/ID shows a case study; other hashes scroll on the home page */
+  const home = document.getElementById("home");
+  const projectView = document.getElementById("project");
+
+  /* Project images: images/<slug>-process.png and images/<slug>-outcome.png */
+  function shot(p, kind, label) {
+    const slug = p.title.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+    const src = `images/${slug}-${kind}.png`;
+    return `<figure class="shot"><img src="${src}" alt="${p.title} ${label}" onerror="this.parentNode.textContent='Add image: ${src}'"></figure>`;
+  }
+
+  function renderProject(p) {
+    projectView.innerHTML = `
+      <a class="back" href="#work" aria-label="Back to work" title="Back to work"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></a>
+      ${p.logo ? `<img class="case-logo" src="${p.logo}" alt="${p.logoAlt}">` : ""}
+      <h1>${p.title}</h1>
+      <p class="meta">${p.meta}</p>
+      <section><h2>Problem</h2><p>${p.problem}</p></section>
+      <section><h2>What I did</h2><p>${p.actions}</p>${p.title === "Stream" ? "" : shot(p, "process", "process work")}</section>
+      <section><h2>Outcome</h2><p class="outcome">${p.outcome}</p>${shot(p, "outcome", "final outcome")}</section>`;
+  }
+
+  function route() {
+    const hash = location.hash;
+    const id = hash.startsWith("#/project/") ? hash.slice("#/project/".length) : null;
+    const apply = () => {
+      if (id && projects[id]) {
+        renderProject(projects[id]);
+        home.hidden = true;
+        projectView.hidden = false;
+        window.scrollTo(0, 0);
+      } else {
+        projectView.hidden = true;
+        home.hidden = false;
+        const target = /^#[A-Za-z][\w-]*$/.test(hash) ? document.querySelector(hash) : null;
+        if (target) target.scrollIntoView(); else window.scrollTo(0, 0);
+      }
+    };
+    if (document.startViewTransition && !reduce) document.startViewTransition(apply);
+    else apply();
+  }
+  addEventListener("hashchange", route);
+  route();
+
+</script>
+</body>
+</html>
