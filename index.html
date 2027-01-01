@@ -325,10 +325,10 @@
   const home = document.getElementById("home");
   const projectView = document.getElementById("project");
 
-  /* Project images: images/<slug>-process.png and images/<slug>-outcome.png */
+  /* Project images: <slug>-process.png and <slug>-outcome.png, next to index.html */
   function shot(p, kind, label) {
     const slug = p.title.toLowerCase().replace(/[^a-z0-9]+/g, "-");
-    const src = `images/${slug}-${kind}.png`;
+    const src = `${slug}-${kind}.png`;
     return `<figure class="shot"><img src="${src}" alt="${p.title} ${label}" onerror="this.parentNode.textContent='Add image: ${src}'"></figure>`;
   }
 
